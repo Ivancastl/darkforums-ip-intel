@@ -22,8 +22,10 @@ Herramienta OSINT para visualizar y mapear IPs en un mapa interactivo oscuro. Ge
 
 ## 📋 Requisitos
 
-- Python 
-- Cuenta gratuita en https://ipinfo.io — 50,000 consultas/mes gratis
+- Python 3.8+
+- **No necesitas ninguna API key.** El mapa base (Esri / OpenStreetMap) y el detalle de IP
+  (ipwho.is → ip-api.com) son gratuitos y sin registro. Leaflet se sirve local desde `static/vendor/`.
+- Opcional: token de https://ipinfo.io (si lo pones, se usa primero; si falla, cae a las APIs gratis)
   
 ---
 
@@ -42,34 +44,39 @@ cd darkforums-ip-intel
 pip install -r requirements.txt
 ```
 
-### 3. Token gratuito de ipinfo.io
+### 3. (Opcional) Token de ipinfo.io
 
-1. Regístrate en https://ipinfo.io/signup
-2. Copia tu token desde https://ipinfo.io/account/token
-3. El plan gratuito incluye **50,000 consultas/mes**
+No es necesario. Si quieres usarlo: regístrate en https://ipinfo.io/signup y ponlo en la
+variable `IPINFO_TOKEN` o pégalo cuando el programa lo pida. Sin token (Enter) se usan
+**ipwho.is** e **ip-api.com**, gratuitas y sin registro.
 
-El token enriquece el detalle al hacer clic en un pin (ciudad exacta, ISP, timezone). Sin token el mapa sigue funcionando con GeoLite2.
-
-### 5. Correr
+### 4. Correr
 
 ```bash
 python flask_app.py
 ```
 
-Pedirá el token de forma segura (oculto en consola). Presiona Enter para omitir.
-
 ```
-🔑 Token ipinfo.io (oculto, Enter para omitir):
-==================================================
+🔑 Token ipinfo.io OPCIONAL (oculto, Enter = usar APIs gratuitas):
+==========================================================
   IP Intelligence Map
-  DB     : C:\...\ips.db
-  GeoIP  : C:\...\GeoLite2-Country.mmdb
-  ipinfo : ✓ configurado
-  URL    : http://127.0.0.1:5000
-==================================================
+  DB      : C:\...\ips.db  ✓
+  GeoIP   : C:\...\GeoLite2-Country.mmdb  ✓
+  Detalle : ipwho.is → ip-api.com (gratis)
+  Mapa    : 114,505 pines · 183 países · 4,884 sin geolocalizar
+  URL     : http://127.0.0.1:5000
+==========================================================
 ```
 
-Abre: **http://127.0.0.1:5000**
+Abre la URL que imprime. Si el puerto 5000 está ocupado por otra app, usa automáticamente
+el siguiente libre (5001, 5002…). También puedes fijarlo con `PORT=5050 python flask_app.py`.
+
+### Mapas base incluidos (sin API key)
+
+Selector de capas arriba a la izquierda: **Oscuro (Esri)** (default), **OSM oscuro**,
+OpenStreetMap, Calles (Esri), Satélite (Esri). Si un proveedor no responde se cambia solo al siguiente.
+
+> CARTO `dark_all` ya no se usa: ahora sin key muestra "API KEY REQUIRED" sobre el mapa.
 
 ---
 

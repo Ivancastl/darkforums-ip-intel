@@ -126,12 +126,13 @@ html, body { height:100%; background:var(--bg); color:var(--text); font-family:v
 #clear-user-btn:hover { color:var(--danger); }
 
 /* ── COUNTRY SELECT / RELOAD ─────────────────────────────────── */
-#country-select {
+#country-select, #limit-select {
   background:var(--bg3); border:1px solid var(--border); color:var(--text);
   padding:6px 10px; border-radius:6px; font-family:var(--font); font-size:12px;
   outline:none; cursor:pointer;
 }
-#country-select option { background:var(--bg2); }
+#country-select { max-width:220px; }
+#country-select option, #limit-select option { background:var(--bg2); }
 
 #btn-load {
   background:var(--accent); color:var(--bg); border:none;
@@ -251,6 +252,23 @@ html, body { height:100%; background:var(--bg); color:var(--text); font-family:v
 .leaflet-control-zoom a { background:var(--bg2)!important; color:var(--accent)!important; border-color:var(--border)!important; }
 .leaflet-control-attribution { background:rgba(10,13,20,.7)!important; color:var(--muted)!important; font-size:9px!important; }
 .leaflet-control-attribution a { color:var(--muted)!important; }
+.leaflet-container { background:#1a1d24; }
+/* OSM a modo oscuro sin depender de ningún proveedor de pago */
+.tiles-dark { filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
+.leaflet-control-layers {background:var(--bg2)!important; color:var(--text)!important; border:1px solid var(--border)!important; font-family:var(--font); }
+.leaflet-control-layers-toggle { filter:invert(1) hue-rotate(180deg); }
+
+/* ── FUENTE DEL DETALLE / TOAST ──────────────────────────────── */
+.source { margin-top:8px; font-size:10px; color:var(--muted); text-align:right; letter-spacing:.5px; }
+
+#toast {
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px);
+  background:var(--bg2); border:1px solid var(--warn); color:var(--warn);
+  padding:8px 16px; border-radius:8px; font-size:12px; z-index:3000;
+  opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+  max-width:80vw; text-align:center;
+}
+#toast.show { opacity:1; transform:translate(-50%, 0); }
 
 /* ── SCROLLBAR ───────────────────────────────────────────────── */
 ::-webkit-scrollbar { width:5px; }
